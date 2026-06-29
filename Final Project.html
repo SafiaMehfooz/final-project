@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<title>GlowGuide Pro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* MAIN CARD */
+.container{
+    background:white;
+    width:100%;
+    max-width:800px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    font-size:34px;
+    font-weight:800;
+    color:#6a11cb;
+    margin-bottom:10px;
+}
+
+/* TAGLINE */
+.subtitle{
+    text-align:center;
+    color:#444;
+    font-size:15px;
+    margin-bottom:25px;
+    font-weight:500;
+}
+
+/* INPUTS */
+label{
+    margin-top:12px;
+    display:block;
+    font-weight:600;
+    color:#333;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border-radius:12px;
+    border:2px solid #eee;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* RESULT */
+.result{
+    margin-top:25px;
+    display:none;
+}
+
+/* CARD */
+.card{
+    background:#f7f8ff;
+    padding:18px;
+    border-radius:15px;
+    margin-bottom:15px;
+    border-left:5px solid #6a11cb;
+}
+
+.card h3{
+    color:#6a11cb;
+    margin-bottom:10px;
+}
+
+/* LIST */
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin-bottom:8px;
+    line-height:1.5;
+    color:#444;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.product{
+    background:white;
+    padding:10px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product img{
+    width:100%;
+    height:140px;
+    object-fit:contain;
+    background:#f5f5f5;
+    padding:8px;
+    border-radius:12px;
+}
+
+.product p{
+    margin-top:8px;
+    font-weight:600;
+}
+
+/* RESET BUTTON */
+.reset-wrap{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:10px;
+}
+
+.reset-btn{
+    width:auto;
+    padding:8px 14px;
+    font-size:13px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+@media(max-width:600px){
+    .products{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>GlowGuide Pro ✨</h1>
+<p class="subtitle">Your Personalized Age + Skin Type Skincare Guide</p>
+
+<label>Age Group</label>
+<select id="age">
+    <option value="">Select</option>
+    <option value="below18">Below 18</option>
+    <option value="18to25">18-25</option>
+    <option value="25to40">25-40</option>
+    <option value="40plus">40+</option>
+</select>
+
+<label>Skin Type</label>
+<select id="skin">
+    <option value="">Choose</option>
+    <option value="oily">Oily</option>
+    <option value="dry">Dry</option>
+    <option value="combination">Combination</option>
+    <option value="sensitive">Sensitive</option>
+</select>
+
+<button onclick="getRecommendation()">Get Recommendation</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+/* PRODUCTS */
+function getProducts(skin, age){
+
+if(skin==="oily"){
+if(age==="below18"){
+return [["Gentle Cleanser","oily skin gentle cleanser18.jpeg"],["Light Moisturizer","light moisturizer oily 1st.jpeg"]];
+}
+else if(age==="18to25"){
+return [["Salicylic Cleanser","Salicylic Cleanser for oily skin under 25.jpeg"],["Oil Control Cream","Oil Control Cream for oily skin under 25.jpeg"]];
+}
+else if(age==="25to40"){
+return [["Niacinamide Serum","Niacinamide Serum oily.jpeg"],["Acne Cleanser","Acne Cleanser for oily skin under 40.jpeg"]];
+}
+else{
+return [["Anti Aging Cleanser","Anti Aging Cleanser oily.jpeg"],["Firming Cream","firmingcreamoily40plus.jpeg"]];
+}
+}
+
+else if(skin==="dry"){
+if(age==="below18"){
+return [["Hydrating Wash","Hydrating Wash for dry skin under 18sa.jpeg"],["Light Cream","Light Creamunder 18.jpeg"]];
+}
+else if(age==="18to25"){
+return [["Hydration Cleanser","Hydrating Wash for dry skin under 18n.jpeg"],["Hyaluronic Cream","Hyaluronic Cream 25.jpeg"]];
+}
+else if(age==="25to40"){
+return [["Vitamin E Cream","Vitamin E Cream 40.jpeg"],["Deep Moisturizer","Deep Moisturizer 40 dey.jpeg"]];
+}
+else{
+return [["Collagen Cream","Collagen Cream for dry skin age 40 plusnew.jpeg"],["Repair Serum","Repair Serum 40 plus dry.jpeg"]];
+}
+}
+
+else if(skin==="combination"){
+if(age==="below18"){
+return [["Gentle Cleanser","Gentle Cleanser 18 combo.jpeg"],["Basic Moisturizer","Basic Moisturizer 18 combo.jpeg"]];
+}
+else if(age==="18to25"){
+return [["Foaming Cleanser","foaming cleanser for combination skinnew.jpeg"],["Balancing Lotion","Balancing Lotion 25 combo.jpeg"]];
+}
+else if(age==="25to40"){
+return [["Niacinamide Serum","Niacinamide Serum combo 40.jpeg"],["Balance Cream","Balance Cream for combination skinnew.jpeg"]];
+}
+else{
+return [["Firming Cream","firming combo 40plus.jpeg"],["Anti Aging Serum","Anti Aging Serum 40 plus combo.jpeg"]];
+}
+}
+
+else if(skin==="sensitive"){
+if(age==="below18"){
+return [["Ultra Gentle Wash","Ultra Gentle Wash18sensitive.jpeg"],["Calming Cream","calming cream for sensitive skinnew.jpeg"]];
+}
+else if(age==="18to25"){
+return [["Hypoallergenic Cleanser","Hypoallergenic Cleanser25sensitive.jpeg"],["Soothing Gel","Soothing Gel 25sensitive.jpeg"]];
+}
+else if(age==="25to40"){
+return [["Ceramide Cream","Ceramide Cream40sensitive.jpeg"],["Barrier Repair Serum","Barrier Repair Serumsensitive40.jpeg"]];
+}
+else{
+return [["Repair Cream","Repair Creamsensitive 40 plus.jpeg"],["Calming Balm","Calming Balm for sensitive skinneww.jpeg"]];
+}
+}
+
+return [];
+}
+
+/* ROUTINE */
+function getRoutine(skin, age){
+
+const data = {
+oily:{
+below18:["Gentle cleanser","Light moisturizer","SPF 30"],
+"18to25":["Salicylic cleanser","Oil control moisturizer","SPF 50"],
+"25to40":["Niacinamide serum","Acne control","Anti-aging SPF"],
+"40plus":["Anti-aging cleanser","Firming cream","SPF protection"]
+},
+dry:{
+below18:["Hydrating wash","Light cream","SPF"],
+"18to25":["Hydration cleanser","Hyaluronic acid","Rich moisturizer"],
+"25to40":["Vitamin E","Deep moisturizer","Repair serum"],
+"40plus":["Collagen cream","Intense hydration","Skin repair"]
+},
+combination:{
+below18:["Gentle cleanser","Light moisturizer","SPF"],
+"18to25":["Foaming cleanser","Balanced lotion","T-zone care"],
+"25to40":["Niacinamide serum","Balance cream","SPF protection"],
+"40plus":["Firming cream","Hydration care","Anti-aging routine"]
+},
+sensitive:{
+below18:["Ultra gentle wash","Calming cream","SPF"],
+"18to25":["Hypoallergenic cleanser","Soothing gel","Barrier care"],
+"25to40":["Ceramide cream","Barrier repair","Calming SPF"],
+"40plus":["Repair cream","Soothing care","Protection"]
+}
+};
+
+let items = data?.[skin]?.[age] || ["Gentle cleanser","Moisturizer","Sunscreen"];
+
+return `
+<div class="card">
+<h3>✨ Your Skincare Routine</h3>
+<ul>
+${items.map(i=>`<li>${i}</li>`).join("")}
+</ul>
+</div>`;
+}
+
+/* MAIN */
+function getRecommendation(){
+
+let age=document.getElementById("age").value;
+let skin=document.getElementById("skin").value;
+let result=document.getElementById("result");
+
+if(!age||!skin){
+result.style.display="block";
+result.innerHTML=`<div class="card"><h3>Please fill all fields</h3></div>`;
+return;
+}
+
+result.innerHTML=
+getRoutine(skin,age)+
+`<div class="card"><h3>🛍 Recommended Products</h3><div class="products">`+
+getProducts(skin,age).map(p=>`
+<div class="product">
+<img src="${p[1]}">
+<p>${p[0]}</p>
+</div>`).join("")+
+`</div></div>
+
+<div class="reset-wrap">
+<button class="reset-btn" onclick="resetAll()">Reset</button>
+</div>
+`;
+
+result.style.display="block";
+}
+
+/* RESET FUNCTION */
+function resetAll(){
+document.getElementById("age").value="";
+document.getElementById("skin").value="";
+document.getElementById("result").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
